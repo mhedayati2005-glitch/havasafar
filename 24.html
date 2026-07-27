@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هواسفر | پلتفرم هوشمند پیش‌بینی آب‌وهوای سفر و اقلیم‌های ایران</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Vazirmatn', sans-serif; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+<header class="bg-blue-600 text-white shadow-md p-4 text-center">
+<h1 class="text-2xl font-bold">☀️ هواسفر</h1>
+<p class="text-xs text-blue-100 mt-1">پیش‌بینی نقطه‌ای و زنده از شهرها تا روستاهای مرتفع ایران</p>
+</header>
+
+<main class="flex-1 max-w-md w-full mx-auto p-4">
+
+<div class="bg-white rounded-2xl shadow-sm p-4 mb-6 border border-slate-100">
+<h2 class="font-bold text-slate-700 mb-3 text-sm">تنظیمات پیشرفته سفر</h2>
+
+<div class="space-y-3">
+<div>
+<label class="block text-xs text-slate-500 mb-1">شهر یا شهرستان مبدأ</label>
+<input list="iranCitiesList" id="originInput" placeholder="نام شهر خود را تایپ کنید..." class="w-full p-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+<datalist id="iranCitiesList">
+<option value="تهران"><option value="ری"><option value="شمیرانات"><option value="دماوند"><option value="فیروزکوه"><option value="ورامین"><option value="پردیس"><option value="شهریار"><option value="ملارد"><option value="رباط‌کریم"><option value="اسلامشهر"><option value="پاکدشت"><option value="کرج"><option value="فردیس"><option value="ساوجبلاغ"><option value="نظرآباد"><option value="طالقان">
+<option value="اصفهان"><option value="کاشان"><option value="نجف‌آباد"><option value="شاهین‌شهر"><option value="خمینی‌شهر"><option value="مبارکه"><option value="شهرضا"><option value="آران و بیدگل"><option value="اراک"><option value="ساوه"><option value="خمین"><option value="محلات"><option value="دلیجان">
+<option value="شیراز"><option value="مرودشت"><option value="جهرم"><option value="فسا"><option value="کازرون"><option value="لارستان"><option value="بندرعباس"><option value="قشم"><option value="کیش"><option value="میناب"><option value="بندر لنگه"><option value="چابهار"><option value="کنارک"><option value="بوشهر"><option value="برازجان"><option value="گناوه"><option value="اهواز"><option value="دزفول"><option value="آبادان"><option value="خرمشهر"><option value="ماهشهر">
+<option value="رشت"><option value="لاهیجان"><option value="انزلی"><option value="لنگرود"><option value="تالش"><option value="آستارا"><option value="ساری"><option value="بابل"><option value="آمل"><option value="قائم‌شهر"><option value="بابلسر"><option value="رامسر"><option value="تنکابن"><option value="نوشهر"><option value="چالوس"><option value="گرگان"><option value="گنبد کاووس"><option value="علی‌آباد کتول"><option value="کردکوی">
+<option value="تبریز"><option value="مراغه"><option value="مرند"><option value="میانه"><option value="اهر"><option value="ارومیه"><option value="خوی"><option value="میاندوآب"><option value="بوکان"><option value="مهاباد"><option value="اردبیل"><option value="سرعین"><option value="مشگین‌شهر"><option value="پارس‌آباد"><option value="زنجان"><option value="ابهر"><option value="خرمدره"><option value="قزوین"><option value="تاکستان"><option value="بوئین‌زهرا">
+<option value="همدان"><option value="ملایر"><option value="نهاوند"><option value="کرمانشاه"><option value="اسلام‌آباد غرب"><option value="سنندج"><option value="سقز"><option value="بانه"><option value="مریوان"><option value="خرم‌آباد"><option value="بروجرد"><option value="دورود"><option value="کوهدشت"><option value="ایلام"><option value="دهلران">
+<option value="یزد"><option value="میبد"><option value="اردکان"><option value="کرمان"><option value="سیرجان"><option value="رفسنجان"><option value="بم"><option value="زاهدان"><option value="ایرانشهر"><option value="زابل"><option value="بیرجند"><option value="قائن"><option value="طبس"><option value="مشهد"><option value="سبزوار"><option value="نیشابور"><option value="تربت حیدریه"><option value="قوچان"><option value="کاشمر"><option value="سمنان"><option value="شاهرود"><option value="دامغان"><option value="گرمسار"><option value="قم"><option value="شهرکرد"><option value="بروجن"><option value="یاسوج"><option value="گچساران">
+</datalist>
+</div>
+
+<div>
+<label class="block text-xs text-slate-500 mb-1">تاریخ شروع سفر (تقویم شمسی)</label>
+<div class="grid grid-cols-3 gap-2">
+<select id="shamsiDay" class="p-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+<script>
+for(let i=1; i<=31; i++) document.write(`<option value="${i}">${i}</option>`);
+</script>
+</select>
+<select id="shamsiMonth" class="p-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+<option value="فروردین">فروردین</option>
+<option value="اردیبهشت">اردیبهشت</option>
+<option value="خرداد">خرداد</option>
+<option value="تیر">تیر</option>
+<option value="مرداد" selected>مرداد</option>
+<option value="شهریور">شهریور</option>
+<option value="مهر">مهر</option>
+<option value="آبان">آبان</option>
+<option value="آذر">آذر</option>
+<option value="دی">دی</option>
+<option value="بهمن">بهمن</option>
+<option value="اسفند">اسفند</option>
+</select>
+<select id="shamsiYear" class="p-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+<option value="۱۴۰۵" selected>۱۴۰۵</option>
+<option value="۱۴۰۶">۱۴۰۶</option>
+</select>
+</div>
+</div>
+
+<div>
+<label class="block text-xs text-slate-500 mb-1">مدت زمان اقامت (بازه سفر)</label>
+<select id="tripDuration" class="w-full p-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+<option value="2">۲ روزه</option>
+<option value="3" selected>۳ روزه (در بازه ۲ هفته آینده)</option>
+<option value="4">۴ روزه</option>
+<option value="5">۵ روزه</option>
+<option value="7">یک هفته‌ای</option>
+</select>
+</div>
+
+<div>
+<label class="block text-xs text-slate-500 mb-1">نوع سفر</label>
+<select id="tripType" class="w-full p-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+<option value="family">خانوادگی (همراه با کودکان)</option>
+<option value="couple">دونفره / زوج‌ها</option>
+<option value="solo">مجردی / دوستانه</option>
+<option value="nature">ماجراجویانه / طبیعت‌گردی</option>
+</select>
+</div>
+
+<div>
+<label class="block text-xs text-slate-500 mb-1">آب‌وهوای مطلوب دلخواه</label>
+<select id="weatherType" class="w-full p-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+<option value="sunny">آفتابی و گرم (ساحلی و جنوب)</option>
+<option value="cool">خنک و ییلاقی (روستاها و ارتفاعات مرتفع)</option>
+<option value="spring">معتدل و بهاری (تاریخی و گردشی)</option>
+</select>
+</div>
+
+<button onclick="searchDestinations()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-xl transition duration-200 shadow-sm text-sm">
+پیدا کردن بهترین مقصد ✈️
+</button>
+</div>
+</div>
+
+<div id="resultsContainer" class="space-y-4">
+<div class="text-center text-slate-400 py-10 text-sm">
+مشخصات سفر را وارد کرده و دکمه جستجو را بزنید.
+</div>
+</div>
+
+</main>
+
+<footer class="text-center py-4 text-xs text-slate-400 border-t border-slate-200">
+تمامی حقوق محفوظ است | havasafar.ir
+</footer>
+
+<script>
+const cityCoordinates = {
+"تهران": { lat: 35.6892, lon: 51.3890 }, "ری": { lat: 35.5947, lon: 51.4428 }, "شمیرانات": { lat: 35.8150, lon: 51.4326 }, "دماوند": { lat: 35.7153, lon: 52.0653 }, "فیروزکوه": { lat: 35.7578, lon: 52.7719 }, "ورامین": { lat: 35.3247, lon: 51.6478 }, "پردیس": { lat: 35.7447, lon: 51.7819 }, "شهریار": { lat: 35.6577, lon: 51.0478 }, "ملارد": { lat: 35.6678, lon: 50.9781 }, "رباط‌کریم": { lat: 35.4850, lon: 51.0825 }, "اسلامشهر": { lat: 35.5519, lon: 51.2325 }, "پاکدشت": { lat: 35.4758, lon: 51.8797 }, "کرج": { lat: 35.8400, lon: 50.9391 }, "فردیس": { lat: 35.7192, lon: 50.9850 }, "ساوجبلاغ": { lat: 36.0167, lon: 50.6667 }, "نظرآباد": { lat: 36.0525, lon: 50.6139 }, "طالقان": { lat: 36.1736, lon: 50.7719 },
+"اصفهان": { lat: 32.6546, lon: 51.6680 }, "کاشان": { lat: 33.9850, lon: 51.4439 }, "نجف‌آباد": { lat: 32.6369, lon: 51.3664 }, "شاهین‌شهر": { lat: 32.8601, lon: 51.5491 }, "خمینی‌شهر": { lat: 32.6953, lon: 51.5242 }, "مبارکه": { lat: 32.3411, lon: 51.5031 }, "شهرضا": { lat: 32.0150, lon: 51.8594 }, "آران و بیدگل": { lat: 34.0553, lon: 51.4883 }, "اراک": { lat: 34.0954, lon: 49.6892 }, "ساوه": { lat: 35.0214, lon: 50.3581 }, "خمین": { lat: 33.6444, lon: 50.0822 }, "محلات": { lat: 33.9058, lon: 50.4481 }, "دلیجان": { lat: 33.9892, lon: 50.6833 },
+"شیراز": { lat: 29.5918, lon: 52.5837 }, "مرودشت": { lat: 29.8786, lon: 52.8081 }, "جهرم": { lat: 28.5000, lon: 53.5583 }, "فسا": { lat: 28.9372, lon: 53.6489 }, "کازرون": { lat: 29.6192, lon: 51.6558 }, "لارستان": { lat: 27.6719, lon: 54.3314 }, "بندرعباس": { lat: 27.1832, lon: 56.2666 }, "قشم": { lat: 26.9583, lon: 56.2717 }, "کیش": { lat: 26.5583, lon: 53.9808 }, "میناب": { lat: 27.1436, lon: 57.0869 }, "بندر لنگه": { lat: 26.5578, lon: 54.8800 }, "چابهار": { lat: 25.2919, lon: 60.6430 }, "کنارک": { lat: 25.3592, lon: 60.3997 }, "بوشهر": { lat: 28.9234, lon: 50.8203 }, "برازجان": { lat: 29.2725, lon: 51.2175 }, "گناوه": { lat: 29.5828, lon: 50.5217 }, "اهواز": { lat: 31.3183, lon: 48.6706 }, "دزفول": { lat: 32.3833, lon: 48.4000 }, "آبادان": { lat: 30.3392, lon: 48.3042 }, "خرمشهر": { lat: 30.4397, lon: 48.1819 }, "ماهشهر": { lat: 30.5586, lon: 49.1953 },
+"رشت": { lat: 37.2808, lon: 49.5832 }, "لاهیجان": { lat: 37.2075, lon: 50.0031 }, "انزلی": { lat: 37.4739, lon: 49.4628 }, "لنگرود": { lat: 37.1631, lon: 50.1581 }, "تالش": { lat: 37.7942, lon: 48.9025 }, "آستارا": { lat: 38.4219, lon: 48.8689 }, "ساری": { lat: 36.5633, lon: 53.0601 }, "بابل": { lat: 36.5475, lon: 52.6776 }, "آمل": { lat: 36.4747, lon: 52.3536 }, "قائم‌شهر": { lat: 36.4659, lon: 52.8584 }, "بابلسر": { lat: 36.6994, lon: 52.6558 }, "رامسر": { lat: 36.9042, lon: 50.6725 }, "تنکابن": { lat: 36.8150, lon: 50.8764 }, "نوشهر": { lat: 36.6494, lon: 51.5036 }, "چالوس": { lat: 36.6550, lon: 51.4206 }, "گرگان": { lat: 36.8433, lon: 54.4361 }, "گنبد کاووس": { lat: 37.2525, lon: 55.1664 }, "علی‌آباد کتول": { lat: 36.9069, lon: 54.8692 }, "کردکوی": { lat: 36.7806, lon: 54.1206 },
+"تبریز": { lat: 38.0800, lon: 46.2919 }, "مراغه": { lat: 37.3872, lon: 46.2558 }, "مرند": { lat: 38.4319, lon: 45.7744 }, "میانه": { lat: 37.4150, lon: 47.7081 }, "اهر": { lat: 38.4792, lon: 47.0653 }, "ارومیه": { lat: 37.5556, lon: 45.0719 }, "خوی": { lat: 38.5539, lon: 44.9517 }, "میاندوآب": { lat: 36.9692, lon: 46.0125 }, "بوکان": { lat: 36.5222, lon: 46.2089 }, "مهاباد": { lat: 36.7631, lon: 45.7222 }, "اردبیل": { lat: 38.2510, lon: 48.2973 }, "سرعین": { lat: 38.1569, lon: 48.0736 }, "مشگین‌شهر": { lat: 38.3953, lon: 47.6711 }, "پارس‌آباد": { lat: 39.6542, lon: 47.9158 }, "زنجان": { lat: 36.6736, lon: 48.4844 }, "ابهر": { lat: 36.1425, lon: 49.2289 }, "خرمدره": { lat: 36.2008, lon: 49.1831 }, "قزوین": { lat: 36.2796, lon: 50.0041 }, "تاکستان": { lat: 35.7725, lon: 50.7061 }, "بوئین‌زهرا": { lat: 35.7681, lon: 50.0381 },
+"همدان": { lat: 34.7992, lon: 48.5146 }, "ملایر": { lat: 34.2958, lon: 48.8231 }, "نهاوند": { lat: 34.1853, lon: 48.3758 }, "کرمانشاه": { lat: 34.3142, lon: 47.0650 }, "اسلام‌آباد غرب": { lat: 34.1133, lon: 46.5278 }, "سنندج": { lat: 35.3116, lon: 46.9965 }, "سقز": { lat: 36.2481, lon: 46.2694 }, "بانه": { lat: 35.9989, lon: 45.8903 }, "مریوان": { lat: 35.5244, lon: 46.1856 }, "خرم‌آباد": { lat: 33.4878, lon: 48.3558 }, "بروجرد": { lat: 33.8972, lon: 48.7519 }, "دورود": { lat: 33.4931, lon: 49.0747 }, "کوهدشت": { lat: 33.5358, lon: 47.6078 }, "ایلام": { lat: 33.6373, lon: 46.4227 }, "دهلران": { lat: 32.6942, lon: 47.2678 },
+"یزد": { lat: 31.8974, lon: 54.3569 }, "میبد": { lat: 32.2458, lon: 54.0194 }, "اردکان": { lat: 32.3106, lon: 54.0136 }, "کرمان": { lat: 30.2839, lon: 57.0834 }, "سیرجان": { lat: 29.4519, lon: 55.6814 }, "رفسنجان": { lat: 30.4078, lon: 55.9939 }, "بم": { lat: 29.1061, lon: 58.3571 }, "زاهدان": { lat: 29.4963, lon: 60.8629 }, "ایرانشهر": { lat: 27.2039, lon: 60.6847 }, "زابل": { lat: 31.0319, lon: 61.4925 }, "بیرجند": { lat: 32.8649, lon: 59.2211 }, "قائن": { lat: 33.7258, lon: 59.1844 }, "طبس": { lat: 33.5958, lon: 56.9242 }, "مشهد": { lat: 36.2972, lon: 59.6060 }, "سبزوار": { lat: 36.2125, lon: 57.6819 }, "نیشابور": { lat: 36.2133, lon: 58.7958 }, "تربت حیدریه": { lat: 35.2736, lon: 59.2211 }, "قوچان": { lat: 37.1061, lon: 58.5111 }, "کاشمر": { lat: 35.2403, lon: 58.4633 }, "سمنان": { lat: 35.5786, lon: 53.3912 }, "شاهرود": { lat: 36.4183, lon: 54.9764 }, "دامغان": { lat: 36.1683, lon: 54.3411 }, "گرمسار": { lat: 35.2203, lon: 52.3336 }, "قم": { lat: 34.6401, lon: 50.8764 }, "شهرکرد": { lat: 32.3256, lon: 50.8644 }, "بروجن": { lat: 31.9686, lon: 51.2828 }, "یاسوج": { lat: 30.6686, lon: 51.5878 }, "گچساران": { lat: 30.3586, lon: 50.8039 }
+};
+
+// دیتابیس مقاصد با مختصات نقطه‌ای جغرافیایی دقیق برای استعلام زنده هواشناسی
+const destinationsDatabase = [
+{
+name: "روستای ییلاقی جواهرده (رامسر)", type: "cool", lat: 36.8500, lon: 50.5333,
+microClimateNote: "برخلاف شهر رامسر که شرجی و گرم است، اینجا در ارتفاعات هوا کاملاً سرد و مطبوع است.",
+packing: "سویشرت ضخیم، بادگیر، کفش مناسب پیاده‌روی در مه",
+img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80",
+affiliateUrl: "https://www.jabama.com"
+},
+{
+name: "روستای اورامان تخت (کردستان)", type: "cool", lat: 35.2536, lon: 46.5919,
+microClimateNote: "معماری پلکانی در دل کوه‌های زاگرس با بادهای خنک در طول روز و اختلاف دما با دشت.",
+packing: "کفش کوهپیمایی، لباس سبک راحتی و لباس گرم شبانه",
+img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80",
+affiliateUrl: "https://www.jabama.com"
+},
+{
+name: "روستای پله‌ای ماسوله (فومن)", type: "cool", lat: 37.1558, lon: 48.9908,
+microClimateNote: "ریزاقلیم کوهستانی جنگلی با بارش‌های رگباری و هوای خنک در دل کوه.",
+packing: "چتر، پانچو بارانی، لباس آستین‌بلند",
+img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80",
+affiliateUrl: "https://www.alibaba.ir"
+},
+{
+name: "روستای صخره‌ای کندوان (تبریز/اسکو)", type: "cool", lat: 37.7667, lon: 46.2417,
+microClimateNote: "قرارگیری در دامنه سهند؛ شب‌های بسیار خنک و هوای پاک کوهستانی.",
+packing: "کاپشن سبک یا پافر، لباس گرم",
+img: "https://images.unsplash.com/photo-1590073844006-33379778ae09?auto=format&fit=crop&w=600&q=80",
+affiliateUrl: "https://www.snapptrip.com"
+},
+{
+name: "جزیره کیش (ساحلی)", type: "sunny", lat: 26.5583, lon: 53.9808,
+microClimateNote: "اقلیم گرم و مرطوب ساحلی مناسب برای تفریحات آبی",
+packing: "لباس‌های خنک تابستانی، عینک آفتابی، کرم ضدآفتاب",
+img: "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=600&q=80",
+affiliateUrl: "https://www.jabama.com"
+},
+{
+name: "شیراز (مرکز شهر و باغ‌ها)", type: "spring", lat: 29.5918, lon: 52.5837,
+microClimateNote: "هوای کاملاً مطبوع و خشک در باغ‌های تاریخی در طول روز",
+packing: "لباس نخی راحت، کفش مناسب پیاده‌روی",
+img: "https://images.unsplash.com/photo-1590073844006-33379778ae09?auto=format&fit=crop&w=600&q=80",
+affiliateUrl: "https://www.snapptrip.com"
+}
+];
+
+function calculateDistance(lat1, lon1, lat2, lon2) {
+const R = 6371;
+const dLat = (lat2 - lat1) * Math.PI / 180;
+const dLon = (lon2 - lon1) * Math.PI / 180;
+const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+return Math.round(R * c * 1.25);
+}
+
+// تابع دریافت زنده دمای کمینه و بیشینه از وب‌سرویس واقعی Open-Meteo
+async function fetchLiveWeather(lat, lon) {
+try {
+const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_max,temperature_2m_min&timezone=auto`);
+const data = await response.json();
+const maxTemp = Math.round(data.daily.temperature_2m_max[0]);
+const minTemp = Math.round(data.daily.temperature_2m_min[0]);
+return { min: minTemp, max: maxTemp };
+} catch (error) {
+console.error("خطا در دریافت اطلاعات زنده هواشناسی:", error);
+return { min: "--", max: "--" };
+}
+}
+
+async function searchDestinations() {
+const originName = document.getElementById('originInput').value.trim();
+const sDay = document.getElementById('shamsiDay').value;
+const sMonth = document.getElementById('shamsiMonth').value;
+const sYear = document.getElementById('shamsiYear').value;
+const duration = document.getElementById('tripDuration').value;
+const tripType = document.getElementById('tripType').value;
+const selectedWeather = document.getElementById('weatherType').value;
+const container = document.getElementById('resultsContainer');
+
+if (!originName) {
+alert('لطفاً شهرستان مبدأ را مشخص کنید.');
+return;
+}
+
+const originCoord = cityCoordinates[originName];
+if (!originCoord) {
+alert('شهر مبدأ یافت نشد. لطفاً نام را از لیست پیشنهادی انتخاب کنید.');
+return;
+}
+
+const filtered = destinationsDatabase.filter(item => item.type === selectedWeather);
+
+if (filtered.length === 0) {
+container.innerHTML = `<div class="text-center text-slate-500 py-6 text-sm">مقصدی با این شرایط یافت نشد.</div>`;
+return;
+}
+
+let tripTypeText = "خانوادگی";
+if(tripType === 'couple') tripTypeText = "دونفره";
+if(tripType === 'solo') tripTypeText = "مجردی/دوستانه";
+if(tripType === 'nature') tripTypeText = "طبیعت‌گردی";
+
+const fullShamsiDate = `${sDay} ${sMonth} ${sYear}`;
+
+container.innerHTML = `
+<div class="bg-blue-50 border border-blue-100 rounded-xl p-3 mb-3 text-xs text-blue-800">
+✈️ سفری <b>${duration} روزه</b> به صورت <b>${tripTypeText}</b> از مبدأ <b>${originName}</b> در تاریخ <b>${fullShamsiDate}</b>
+</div>
+<div class="text-center text-blue-600 py-4 text-xs">در حال استعلام زنده وضعیت آب‌وهوا از ایستگاه‌های اقلیمی... ⏳</div>
+`;
+
+let html = `
+<div class="bg-blue-50 border border-blue-100 rounded-xl p-3 mb-3 text-xs text-blue-800">
+✈️ سفری <b>${duration} روزه</b> به صورت <b>${tripTypeText}</b> از مبدأ <b>${originName}</b> در تاریخ <b>${fullShamsiDate}</b>
+</div>
+<h3 class="font-bold text-slate-700 text-sm mb-3">مقاصد منطبق با اقلیم (بر اساس داده‌های زنده):</h3>
+`;
+
+for (let dest of filtered) {
+const roadDistance = calculateDistance(originCoord.lat, originCoord.lon, dest.lat, dest.lon);
+
+// دریافت دمای زنده از API
+const weather = await fetchLiveWeather(dest.lat, dest.lon);
+
+html += `
+<div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-100 mb-3">
+<img src="${dest.img}" alt="${dest.name}" class="w-full h-36 object-cover">
+<div class="p-4">
+<div class="flex justify-between items-center mb-1">
+<h4 class="font-bold text-base text-slate-800">${dest.name}</h4>
+<span class="text-xs bg-blue-50 text-blue-600 px-2.5 py-1 rounded-full font-medium">حدود ${roadDistance} کیلومتر</span>
+</div>
+<p class="text-xs text-blue-600 font-semibold mb-1">🌤️ پیش‌بینی دمای زنده: از ${weather.min}° تا ${weather.max}° سانتی‌گراد</p>
+<p class="text-[11px] text-slate-500 mb-2 bg-slate-50 p-2 rounded-lg border border-slate-100">📌 <b>نکته ریزاقلیم و ارتفاع:</b> ${dest.microClimateNote}</p>
+
+<div class="bg-amber-50 border border-amber-100 rounded-xl p-2.5 mb-3 text-xs text-amber-800">
+<span class="font-bold">🎒 پیشنهاد چمدان هوشمند:</span> ${dest.packing}
+</div>
+
+<a href="${dest.affiliateUrl}" target="_blank" class="block text-center bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium py-2.5 rounded-xl transition duration-200">
+جستجوی اقامتگاه بوم‌گردی/هتل 🏨
+</a>
+</div>
+</div>
+`;
+}
+
+container.innerHTML = html;
+}
+</script>
+</body>
+</html>
